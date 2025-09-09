@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phạm Quốc Toàn - Dịch vụ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      text-align: center;
+      height: 100%;
+      background-color: #b22222;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/2/21/Flag_of_Vietnam.svg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 300px;
+    }
+
+    .overlay {
+      background: rgba(0,0,0,0.6);
+      min-height: 100vh;
+      padding: 30px 15px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: cyan;
+      margin-bottom: 12px;
+      text-shadow: 0 0 10px rgba(0,255,255,0.7);
+    }
+
+    p.tagline {
+      font-size: 1rem;
+      margin-bottom: 25px;
+      color: #eee;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: rgba(20,20,20,0.9);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 0 12px rgba(0,255,255,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 20px rgba(0,255,255,0.5);
+    }
+
+    .card h3 {
+      color: cyan;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #ccc;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .price {
+      font-weight: bold;
+      color: yellow;
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    .buy-btn, .contact-btn {
+      background: linear-gradient(135deg, cyan, deepskyblue);
+      color: black;
+      padding: 9px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .buy-btn:hover, .contact-btn:hover {
+      background: white;
+      color: black;
+    }
+
+    /* Zalo button */
+    .support-buttons {
+      position: fixed;
+      bottom: 100px;
+      right: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 9999;
+    }
+
+    .support-buttons a img {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .support-buttons a img:hover {
+      transform: scale(1.12);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+    }
+
+    /* Music player */
+    .music-player {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      background: rgba(20,20,20,0.95);
+      color: white;
+      border-radius: 50px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+      z-index: 9999;
+    }
+
+    .music-player img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+    }
+
+    .music-player button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #222;
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 500px;
+      color: white;
+      text-align: center;
+    }
+
+    .modal-content img {
+      max-width: 200px;
+      margin: 10px auto;
+      border-radius: 8px;
+    }
+
+    .copy-btn, .confirm-btn, .close-btn {
+      margin: 8px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .copy-btn { background: cyan; color: black; }
+    .confirm-btn { background: limegreen; color: white; }
+    .close-btn { background: crimson; color: white; }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <h1>Phạm Quốc Toàn – Dịch vụ</h1>
+    <p class="tagline">Uy tín - Chất lượng - Giá rẻ</p>
+
+    <div class="services">
+      <div class="card">
+        <h3><i class="fa-solid fa-robot"></i> ChatGPT Plus</h3>
+        <p>Trí tuệ nhân tạo tiên tiến, hỗ trợ học tập và công việc.</p>
+        <div class="price">40.000 VND / tháng</div>
+        <button class="buy-btn" data-service="ChatGPT Plus">Mua ngay</button>
+      </div>
+      <div class="card">
+        <h3><i class="fa-brands fa-youtube"></i> YouTube Premium</h3>
+        <p>Xem video không quảng cáo, tải nhạc và phát nền.</p>
+        <div class="price">40.000 VND / tháng</div>
+        <button class="buy-btn" data-service="YouTube Premium">Mua ngay</button>
+      </div>
+      <div class="card">
+        <h3><i class="fa-solid fa-palette"></i> Canva Pro</h3>
+        <p>Thiết kế chuyên nghiệp, kho tài nguyên phong phú.</p>
+        <div class="price">50.000 VND / tháng</div>
+        <button class="buy-btn" data-service="Canva Pro">Mua ngay</button>
+      </div>
+      <div class="card">
+        <h3><i class="fa-solid fa-scissors"></i> Capcut Pro</h3>
+        <p>Công cụ chỉnh sửa video mạnh mẽ, dễ sử dụng.</p>
+        <div class="price">40.000 VND / tháng</div>
+        <button class="buy-btn" data-service="Capcut Pro">Mua ngay</button>
+      </div>
+      <div class="card">
+        <h3><i class="fa-brands fa-windows"></i> Key Windows Pro</h3>
+        <p>Kích hoạt bản quyền Windows vĩnh viễn và an toàn.</p>
+        <div class="price">125.000 VND / vĩnh viễn</div>
+        <button class="buy-btn" data-service="Key Windows Pro">Mua ngay</button>
+      </div>
+      <div class="card">
+        <h3><i class="fa-solid fa-thumbs-up"></i> Buff Like & Tương tác</h3>
+        <p>Dịch vụ tăng like, follow, tương tác mạng xã hội và nhiều dịch vụ khác.</p>
+        <div class="price">Liên hệ để báo giá</div>
+        <a href="https://zalo.me/0344413226" target="_blank" class="contact-btn">Liên hệ ngay</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zalo button -->
+  <div class="support-buttons">
+    <a href="https://zalo.me/0344413226" target="_blank" rel="noopener noreferrer">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" alt="Zalo">
+    </a>
+  </div>
+
+  <!-- Music player -->
+  <div class="music-player">
+    <img src="https://images.openai.com/thumbnails/url/ibuf4nicu1mUUVJSUGylr5-al1xUWVCSmqJbkpRnoJdeXJJYkpmsl5yfq5-Zm5ieWmxfaAuUsXL0S7F0Tw4KCzEIdsvIKvMoLS5z9spLjIgM80tK13XMKix0tfAszMhMyrPMLagy0vU1NggLTjfyc8yqynOzLPVXKwYA09YpUw" alt="Phạm Quỳnh Anh">
+    <button id="playPauseBtn"><i class="fa-solid fa-pause"></i></button>
+    <audio id="bgMusic" autoplay loop>
+      <source src="HelloVietnam.mp3.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <!-- Modal -->
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <h2 id="serviceName">Thanh toán</h2>
+      <div class="payment-info">
+        <p><b>Ngân hàng:</b> Vietcombank</p>
+        <p><b>Chủ TK:</b> VU VAN LOI</p>
+        <p><b>STK:</b> <span id="accountNumber">1040411326</span></p>
+        <button class="copy-btn" onclick="copyText('1040411326')">Sao chép STK</button>
+        <br>
+        <img src="5798d6f9-3ba2-4b13-a58a-42b1f9f519fe.jpg" alt="QR Thanh toán">
+        <br>
+        <input type="email" id="gmailInput" placeholder="Nhập Gmail để nhận tài khoản">
+        <button class="copy-btn" onclick="copyNote()">Sao chép nội dung giao dịch</button>
+        <button class="confirm-btn" onclick="confirmPayment()">Xác nhận đã chuyển</button>
+        <button class="close-btn" onclick="closeModal()">Đóng</button>
+        <p class="note">Nếu đã thanh toán, vui lòng đợi Admin gửi tài khoản/mật khẩu về Gmail sớm nhất có thể.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("paymentModal");
+    const serviceNameEl = document.getElementById("serviceName");
+    let currentService = "";
+
+    document.querySelectorAll(".buy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentService = btn.getAttribute("data-service");
+        serviceNameEl.innerText = "Thanh toán dịch vụ: " + currentService;
+        modal.style.display = "flex";
+      });
+    });
+
+    function closeModal(){
+      modal.style.display = "none";
+    }
+
+    window.onclick = function(event){
+      if(event.target == modal){
+        closeModal();
+      }
+    }
+
+    function copyText(text){
+      navigator.clipboard.writeText(text);
+      alert("Đã sao chép: " + text);
+    }
+
+    function copyNote(){
+      const gmail = document.getElementById("gmailInput").value.trim();
+      if(!gmail){
+        alert("Vui lòng nhập Gmail trước!");
+        return;
+      }
+      const note = "Thanh toan dich vu " + currentService + " - " + gmail;
+      navigator.clipboard.writeText(note);
+      alert("Đã sao chép nội dung giao dịch: " + note);
+    }
+
+    async function confirmPayment(){
+      const gmail = document.getElementById("gmailInput").value.trim();
+      if(!gmail){
+        alert("Vui lòng nhập Gmail để xác nhận!");
+        return;
+      }
+      const content = {
+        username: "Thanh toán bot",
+        embeds: [{
+          title: "Xác nhận giao dịch",
+          description: `Khách vừa xác nhận đã chuyển khoản.\\n\\nDịch vụ: **${currentService}**\\nGmail: **${gmail}**`,
+          color: 3447003
+        }]
+      };
+
+      await fetch("https://discordapp.com/api/webhooks/1414125657151242381/UU3FupITcE3n1bu5Ib6BJfsUy6EOc5IcoWlpdeffutZXspEJ8rXoi07LhDgx5e72WSTF", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(content)
+      });
+
+      alert("Thông tin đã gửi, vui lòng chờ admin xác nhận và gửi tài khoản qua Gmail.");
+      closeModal();
+    }
+
+    // Music Player Logic
+    const music = document.getElementById("bgMusic");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+
+    playPauseBtn.addEventListener("click", () => {
+      if(music.paused){
+        music.play();
+        playPauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+      } else {
+        music.pause();
+        playPauseBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
+      }
+    });
+  </script>
+</body>
+</html>
